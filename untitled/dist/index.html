@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026 🎆</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at bottom, #0b1a3a, #000);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Tap Screen */
+.tap {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    z-index: 10;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* Canvas */
+canvas {
+    position: fixed;
+    inset: 0;
+}
+
+/* Text */
+.text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    text-align: center;
+    color: gold;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    letter-spacing: 3px;
+    opacity: 0;
+    animation: reveal 3s ease forwards;
+    animation-delay: 4s;
+    text-shadow: 0 0 30px rgba(255,215,0,0.9);
+}
+
+.from {
+    margin-top: 14px;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    letter-spacing: 2px;
+    color: #ffd700;
+    opacity: 0.9;
+    text-shadow: 0 0 15px rgba(255,215,0,0.6);
+}
+
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Music Button */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: 1px solid gold;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="tap" id="tapScreen">
+    🎆 Tap Anywhere to Start 🎶
+</div>
+
+<canvas id="canvas"></canvas>
+
+<div class="text">
+    Happy New Year 2026 ✨
+    <div class="from">BEST WISHES FROM SAI</div>
+</div>
+
+<button class="music-btn" id="musicBtn">🔊</button>
+
+<!-- AUDIO -->
+<audio id="music" loop autoplay muted playsinline preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f5b2c91cc.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ========== MUSIC ========== */
+const music = document.getElementById("music");
+const tapScreen = document.getElementById("tapScreen");
+const musicBtn = document.getElementById("musicBtn");
+
+music.volume = 0.8;
+music.play().catch(() => {});
+
+/* Unmute on first tap */
+tapScreen.addEventListener("click", () => {
+    music.muted = false;
+    music.play();
+    tapScreen.style.display = "none";
+    musicBtn.textContent = "🔊";
+});
+
+/* Toggle music */
+musicBtn.addEventListener("click", () => {
+    if (music.paused) {
+        music.play();
+        musicBtn.textContent = "🔊";
+    } else {
+        music.pause();
+        musicBtn.textContent = "🔇";
+    }
+});
+
+/* ========== FIREWORKS ========== */
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+let w, h;
+
+function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+const fireworks = [];
+
+function createFirework() {
+    const x = Math.random() * w;
+    const y = Math.random() * h * 0.45;
+    const colors = ["gold", "red", "blue", "purple"];
+
+    for (let i = 0; i < 70; i++) {
+        fireworks.push({
+            x,
+            y,
+            dx: (Math.random() - 0.5) * 6,
+            dy: (Math.random() - 0.5) * 6,
+            life: 90,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
+    }
+}
+
+function animate() {
+    ctx.fillStyle = "rgba(0,0,0,0.25)";
+    ctx.fillRect(0, 0, w, h);
+
+    fireworks.forEach((p, i) => {
+        ctx.globalAlpha = p.life / 90;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+        p.life--;
+
+        if (p.life <= 0) fireworks.splice(i, 1);
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+}
+
+setInterval(createFirework, 900);
+animate();
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
